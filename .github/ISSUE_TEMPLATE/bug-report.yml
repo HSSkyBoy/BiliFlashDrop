@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        提交前请先确认插件已更新到最新版，并注明安装来源。Edge 商店版与 Chrome Web Store 版不是同一个维护分支，版本和问题可能不同。
+        提交前请先确认插件已更新到最新版，并注明安装来源。本仓库版本尚未上架 Edge 商店，Edge 商店版的问题请勿在此反馈；自行构建的版本也不接受反馈。
   - type: textarea
     id: description
     attributes:
@@ -57,10 +57,8 @@ body:
       label: 安装来源
       options:
         - Chrome Web Store
-        - Edge Add-ons
         - Firefox AMO
         - GitHub Release zip 自行加载
-        - 自行构建
     validations:
       required: true
   - type: input
@@ -76,7 +74,7 @@ body:
     attributes:
       label: 使用的服务端节点
       description: 插件设置里当前使用的 API 服务器地址
-      placeholder: "例如：https://bsb.prts.cc"
+      placeholder: "例如：https://bsb.nkbe.top"
     validations:
       required: true
   - type: textarea
