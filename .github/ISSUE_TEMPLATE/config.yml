@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 安装页面
+    url: https://bsb.prts.cc
+    about: 先看安装页面，确认装的是推荐版本
+  - name: Telegram 群
+    url: https://t.me/ReBSBChat
+    about: 普通使用问题可以先去群里问
