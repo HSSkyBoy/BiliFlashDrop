@@ -24,6 +24,7 @@
 # 安装
 
 - 环境要求：Chrome、Edge 及其他 Chromium 浏览器需要 102 或更新版本；Firefox 需要 140 或更新版本（Android 版需要 142+）；macOS Safari 支持 Apple Silicon 与 Intel 通用应用。
+- **Chrome Web Store（推荐）**：[BiliFlashDrop](https://chromewebstore.google.com/detail/bpheenkkpfbnibpaigfbpgpdgegicnlk)，Edge 等 Chromium 浏览器也可直接安装。
 - 前往 [GitHub Release](https://github.com/HSSkyBoy/BiliFlashDrop/releases/latest) 页面按浏览器下载对应安装包：
 
   - **Chrome / Edge（及其他 Chromium 浏览器）**：下载 `ChromeExtension.crx`。打开扩展管理页面（`chrome://extensions/` 或 `edge://extensions/`），开启“开发者模式”，将 `.crx` 文件直接拖入页面即可安装。
