@@ -1,5 +1,11 @@
+> [!IMPORTANT]
+> **仓库已合并迁移 / Repository Merged**
+>
+> 本项目已正式合并至 **[BilibiliSponsorBlock/plugin](https://github.com/BilibiliSponsorBlock/plugin)**。
+> 后续的版本发布、代码更新与问题反馈（Issues / PRs）请前往新仓库：https://github.com/BilibiliSponsorBlock/plugin
+
 <div align="center">
-  <a href="https://github.com/HSSkyBoy/BiliFlashDrop">
+  <a href="https://github.com/BilibiliSponsorBlock/plugin">
     <img src="public/icons/LogoSponsorBlocker.svg" width="180" height="180" alt="BiliFlashDrop Logo" />
   </a>
 
