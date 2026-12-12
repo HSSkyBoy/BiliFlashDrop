@@ -1,3 +1,21 @@
+> [!IMPORTANT]
+> **仓库已正式合并迁移 / Repository Merged & Sync Mirror**
+>
+> 本仓库（`HSSkyBoy/BiliFlashDrop`）已正式合并至官方主仓库 **[BilibiliSponsorBlock/plugin](https://github.com/BilibiliSponsorBlock/plugin)**。
+> 当前仓库仅作为**代码同步镜像与历史版本归档**保留（GitHub Releases 仅保留至 `v0.19.6`），后续所有开发、版本发布、商店同步与社区支持均在新仓库进行。
+>
+> | 迁移项目 | 请前往新仓库 / 官方渠道 |
+> | --- | --- |
+> | **主仓库与最新源码** | [BilibiliSponsorBlock/plugin](https://github.com/BilibiliSponsorBlock/plugin) |
+> | **最新版本下载（`v0.20.0` 起）** | [GitHub Releases](https://github.com/BilibiliSponsorBlock/plugin/releases/latest) |
+> | **问题反馈与功能建议** | [GitHub Issues](https://github.com/BilibiliSponsorBlock/plugin/issues) · [Telegram @ReBiliSponsorBlock](https://t.me/ReBiliSponsorBlock) |
+> | **提交代码贡献** | [Pull Requests](https://github.com/BilibiliSponsorBlock/plugin/pulls) |
+> | **浏览器官方商店** | [Chrome Web Store](https://chromewebstore.google.com/detail/bpheenkkpfbnibpaigfbpgpdgegicnlk) · [Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/cijfppphclkccmodoeibogbfdmheojae) · [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/biliflashdrop/) |
+>
+> **旧版用户升级说明**：此前通过 `HSSkyBoy/BiliFlashDrop` 安装 `v0.19.x` 的用户，扩展 ID 与本地配置完全兼容。商店版本将自动接收后续更新；手动安装（`.crx` / `.xpi` / Safari `.dmg`）用户请前往新仓库 [Releases](https://github.com/BilibiliSponsorBlock/plugin/releases/latest) 下载最新版本覆盖升级，或通过扩展内建的 **更新检查**（已同步指向新仓库）直达新版发布页。
+
+---
+
 <div align="center">
   <a href="https://github.com/BilibiliSponsorBlock/plugin">
     <img src="public/icons/LogoSponsorBlocker.svg" width="180" height="180" alt="BiliFlashDrop Logo" />
