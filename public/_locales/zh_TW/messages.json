@@ -748,7 +748,7 @@
         "message": "伺服器連線"
     },
     "serverNodeStatusDescription": {
-        "message": "本擴充功能預設不內建任何伺服器位址。請在下方手動填寫主站與備用位址，或直接擷取/貼上節點設定 JSON 連結（推薦 https://nkbe.top/bilisponsorblock/servers.v4.json）並勾選授權。"
+        "message": "本擴充功能預設不內建任何伺服器位址。請在下方手動填寫主站與備用位址，或直接擷取/貼上節點設定 JSON 連結（推薦 https://www.nkbe.top/bilisponsorblock/servers.v4.json）並勾選授權。"
     },
     "refreshServerStatus": {
         "message": "重新整理節點狀態"
@@ -786,7 +786,7 @@
         "message": "尚未設定片段伺服器，點擊前往設定頁匯入或填寫"
     },
     "serverImportPlaceholder": {
-        "message": "貼上設定 JSON URL（推薦 https://nkbe.top/bilisponsorblock/servers.v4.json）或直接貼上位址/JSON"
+        "message": "貼上設定 JSON URL（推薦 https://www.nkbe.top/bilisponsorblock/servers.v4.json）或直接貼上位址/JSON"
     },
     "serverImportAction": {
         "message": "讀取/匯入"

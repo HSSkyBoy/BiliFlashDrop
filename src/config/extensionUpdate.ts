@@ -5,7 +5,7 @@ export type UpdateStatus = "never" | "checking" | "success" | "unpublished" | "f
 export const EXTENSION_RELEASE_REPOSITORY = "BilibiliSponsorBlock/plugin";
 export const EXTENSION_RELEASE_TAG_PREFIX = `https://github.com/${EXTENSION_RELEASE_REPOSITORY}/releases/tag/`;
 export const EXTENSION_UPDATE_ENDPOINTS = [
-    "https://nkbe.top/api/bilisponsorblock/update",
+    "https://www.nkbe.top/api/bilisponsorblock/update",
     `https://api.github.com/repos/${EXTENSION_RELEASE_REPOSITORY}/releases/latest`,
 ] as const;
 

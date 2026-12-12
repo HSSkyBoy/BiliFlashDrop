@@ -18,8 +18,8 @@ describe("normalizeImportServerUrl", () => {
 
 describe("isServerConfigUrl", () => {
     test("detects remote .json config URLs", () => {
-        expect(isServerConfigUrl(" https://nkbe.top/bilisponsorblock/servers.json ")).toBe(
-            "https://nkbe.top/bilisponsorblock/servers.json"
+        expect(isServerConfigUrl(" https://www.nkbe.top/bilisponsorblock/servers.json ")).toBe(
+            "https://www.nkbe.top/bilisponsorblock/servers.json"
         );
         expect(isServerConfigUrl("https://example.com/servers.JSON?v=1")).toBe(
             "https://example.com/servers.JSON?v=1"
@@ -105,7 +105,7 @@ describe("parseServerImportText", () => {
                         role: "mirror",
                         region: "Global-CDN",
                         mode: "upstream-first",
-                        provider: { name: "NkBe", url: "https://nkbe.top" },
+                        provider: { name: "NkBe", url: "https://www.nkbe.top" },
                         referenceLatency: {
                             approxLatencyMs: 42.4,
                             checkedAt: "2026-12-07",
@@ -144,7 +144,7 @@ describe("parseServerImportText", () => {
                     mode: "upstream-first",
                     upstreamUrl: "https://bsb.prts.cc",
                     providerName: "NkBe",
-                    providerUrl: "https://nkbe.top",
+                    providerUrl: "https://www.nkbe.top",
                     referenceLatency: {
                         approxLatencyMs: 42,
                         checkedAt: "2026-12-07",

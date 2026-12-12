@@ -13,7 +13,7 @@ test("checks extension releases manually, retains cache on failure and advertise
     let status = 200;
     let checks = 0;
     await extensionContext.route(
-        /https:\/\/(nkbe\.top\/api\/bilisponsorblock\/update|api\.github\.com\/repos\/BilibiliSponsorBlock\/plugin\/releases\/latest)/,
+        /https:\/\/(www\.nkbe\.top\/api\/bilisponsorblock\/update|api\.github\.com\/repos\/BilibiliSponsorBlock\/plugin\/releases\/latest)/,
         async route => {
             expect(route.request().method()).toBe("GET");
             checks++;

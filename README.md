@@ -110,10 +110,10 @@ Safari 版本目前为 ad-hoc 签名、未公证，需按以下步骤启用：
 
 | 项目 | 链接与说明 |
 | --- | --- |
-| **官方节点配置** | [servers.v4.json](https://nkbe.top/bilisponsorblock/servers.v4.json) |
+| **官方节点配置** | [servers.v4.json](https://www.nkbe.top/bilisponsorblock/servers.v4.json) |
 | **服务端文档** | [BilibiliSponsorBlock/server](https://github.com/BilibiliSponsorBlock/server/tree/master/doc) |
 | **原项目 API 文档** | [SponsorBlock API Docs](https://wiki.sponsor.ajay.app/w/API_Docs) |
-| **隐私政策** | [privacy.html](https://nkbe.top/bilisponsorblock/privacy.html) |
+| **隐私政策** | [privacy.html](https://www.nkbe.top/bilisponsorblock/privacy.html) |
 
 ## 问题反馈
 

@@ -748,7 +748,7 @@
         "message": "Server Connection"
     },
     "serverNodeStatusDescription": {
-        "message": "This extension comes with no built-in server addresses by default. Manually enter primary and mirror addresses below, or fetch/paste a node config JSON URL (recommended: https://nkbe.top/bilisponsorblock/servers.v4.json) to select and authorize nodes."
+        "message": "This extension comes with no built-in server addresses by default. Manually enter primary and mirror addresses below, or fetch/paste a node config JSON URL (recommended: https://www.nkbe.top/bilisponsorblock/servers.v4.json) to select and authorize nodes."
     },
     "refreshServerStatus": {
         "message": "Refresh Node Status"
@@ -786,7 +786,7 @@
         "message": "No segment server configured yet. Click to go to Settings to import or enter one."
     },
     "serverImportPlaceholder": {
-        "message": "Paste config JSON URL (recommended: https://nkbe.top/bilisponsorblock/servers.v4.json) or paste address/JSON"
+        "message": "Paste config JSON URL (recommended: https://www.nkbe.top/bilisponsorblock/servers.v4.json) or paste address/JSON"
     },
     "serverImportAction": {
         "message": "Load / Import"
