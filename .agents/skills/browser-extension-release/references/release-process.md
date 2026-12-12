@@ -9,7 +9,7 @@ git status --short --branch
 git fetch origin master --tags
 git log --oneline --decorate -20
 git tag --sort=-version:refname | head -15
-gh api 'repos/HSSkyBoy/BiliSponsorBlockPlugin/releases?per_page=10' \
+gh api 'repos/BilibiliSponsorBlock/plugin/releases?per_page=10' \
   --jq '.[] | {tag_name,name,published_at,html_url,assets:[.assets[].name]}'
 ```
 
@@ -82,7 +82,7 @@ gh workflow run publish-stores.yml --ref master \
 
 ```bash
 for tag in 0.13.1 0.13.0 0.12.1; do
-  gh api "repos/HSSkyBoy/BiliSponsorBlockPlugin/releases/tags/$tag" \
+  gh api "repos/BilibiliSponsorBlock/plugin/releases/tags/$tag" \
     --jq '{tag_name,body}'
 done
 ```
@@ -134,10 +134,14 @@ echo "bump=$bump_commit tag=$tag_commit"
 发布 Release 会触发 `.github/workflows/release.yml` 的 `Upload Release Build`，该 workflow 应上传：
 
 ```text
-ChromeExtension.zip
-FirefoxExtension.zip
-EdgeExtension.zip
-SafariExtension.zip
+ChromeExtension.crx
+Safari-macOS-universal.dmg
+```
+
+Firefox 只发布 `FirefoxExtension.xpi`（AMO 签名版），它不在此 workflow 产生：它由 `publish-stores.yml` 的 Firefox job 在 AMO 审核通过后附加；若当时尚未通过，之后手动运行 `firefox-xpi.yml`（Attach Firefox XPI）：
+
+```bash
+gh workflow run firefox-xpi.yml -f tag=vX.Y.Z -f wait_minutes=0
 ```
 
 等待 workflow：

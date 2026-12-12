@@ -1,7 +1,7 @@
 import * as React from "react";
 import { createRoot } from "react-dom/client";
 
-import * as CompileConfig from "../config.json";
+import CompileConfig from "../config.json";
 import Config from "./config";
 import {
     normalizeServerAddress,
@@ -49,7 +49,11 @@ import { applyFadeOut, clamp01 } from "./utils/soundFade";
 
 import { refreshNoticeAppearance, setupNoticeAppearance } from "./options/noticeAppearance";
 import { mountRulesPage } from "./options/rules/RulesPage";
+import { setupSyncStorageWarning } from "./options/syncStorageWarning";
+import { setupWebDavBackup } from "./options/webdavBackup";
+import { omitCloudBackupSecrets } from "./backup/webdav";
 import { PURIFY_CONFIG_KEYS, PurifyConfigKey, RECOMMENDED_PURIFY_CONFIG_KEYS } from "./content/pagePurify";
+import { requestServerPermissions } from "./options/serverPermissions";
 
 let embed = false;
 
@@ -80,7 +84,7 @@ async function init() {
     createRoot(document.getElementById("extension-update-settings")).render(React.createElement(ExtensionUpdate));
 
     // setup message component
-    setMessageNotice(Config.config.darkMode);
+    void setMessageNotice(Config.config.darkMode);
 
     // Retired links only select the behavior section, never enable the experiment.
     if (location.hash === "#skip-rules") {
@@ -402,6 +406,12 @@ async function init() {
                 setupCacheManagement(optionsElements[i] as HTMLElement);
                 break;
             }
+            case "webdav-backup": {
+                setupWebDavBackup(optionsElements[i] as HTMLElement);
+                const syncWarning = optionsElements[i].querySelector<HTMLElement>(".sync-storage-warning");
+                if (syncWarning) setupSyncStorageWarning(syncWarning);
+                break;
+            }
         }
     }
 
@@ -644,7 +654,7 @@ function activatePrivateTextChange(element: HTMLElement) {
     switch (option) {
         case "*": {
             if (optionType === "local") {
-                result = JSON.stringify(Config.cachedLocalStorage);
+                result = JSON.stringify(omitCloudBackupSecrets(Config.cachedLocalStorage as unknown as Record<string, unknown>));
             } else {
                 result = JSON.stringify(Config.cachedSyncConfig);
             }
@@ -725,7 +735,11 @@ function downloadConfig(element: Element) {
 
     const file = document.createElement("a");
     const jsonData = JSON.parse(
-        JSON.stringify(optionType === "local" ? Config.cachedLocalStorage : Config.cachedSyncConfig)
+        JSON.stringify(
+            optionType === "local"
+                ? omitCloudBackupSecrets(Config.cachedLocalStorage as unknown as Record<string, unknown>)
+                : Config.cachedSyncConfig
+        )
     );
     const dateTimeString = new Date().toJSON().replace("T", "_").replace(/:/g, ".").replace(/.\d+Z/g, "");
     file.setAttribute("href", `data:text/json;charset=utf-8,${encodeURIComponent(JSON.stringify(jsonData))}`);
@@ -769,31 +783,6 @@ function validateServerAddress(input: string): string {
     }
 
     return input;
-}
-
-function getServerPermissionPattern(address: string): string | null {
-    try {
-        const url = new URL(address);
-        return `${url.protocol}//${url.hostname}/*`;
-    } catch {
-        return null;
-    }
-}
-
-async function requestServerPermissions(addresses: string[]): Promise<boolean> {
-    const origins = [
-        ...new Set(addresses.map(getServerPermissionPattern).filter((origin): origin is string => origin !== null)),
-    ];
-    if (origins.length === 0) return true;
-
-    const hasPermissions = await new Promise<boolean>((resolve) => {
-        chrome.permissions.contains({ origins, permissions: [] }, resolve);
-    });
-    if (hasPermissions) return true;
-
-    return new Promise<boolean>((resolve) => {
-        chrome.permissions.request({ origins, permissions: [] }, resolve);
-    });
 }
 
 function setupServerList(element: HTMLElement): void {

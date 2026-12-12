@@ -46,6 +46,7 @@ jobs:
         run: |
           node --test scripts/publish-extension-update.test.mjs
           node --test scripts/pack-crx3.test.mjs
+          node --test scripts/fetch-amo-xpi.test.mjs
       - name: Copy configuration
         run: cp config.json.example config.json
       - name: Install dependencies
@@ -75,16 +76,8 @@ jobs:
             --input builds/chrome-extension.zip \
             --output release-assets/ChromeExtension.crx
 
-          # Firefox (temporary ZIP package while AMO store review is pending)
-          npm run clean
-          npm run build:firefox
-          test -s dist/manifest.json
-          npx --no-install web-ext build \
-            --source-dir dist \
-            --artifacts-dir builds \
-            --filename firefox-extension.zip \
-            --overwrite-dest
-          cp builds/firefox-extension.zip release-assets/FirefoxExtension.zip
+          # Firefox ships only the AMO-signed FirefoxExtension.xpi, attached by
+          # "Publish extension stores" (or "Attach Firefox XPI") after approval.
 
       - name: Create release if missing and upload packages
         env:
@@ -106,20 +99,6 @@ jobs:
           else
             gh release upload "$RELEASE_TAG" "${release_files[@]}" --clobber
           fi
-
-      - name: Publish stable version to update server
-        if: ${{ vars.UPDATE_SERVER_URL != '' }}
-        env:
-          GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
-          UPDATE_SERVER_URL: ${{ vars.UPDATE_SERVER_URL }}
-          UPDATE_PUBLISH_KEY: ${{ secrets.UPDATE_PUBLISH_KEY }}
-        shell: bash
-        run: |
-          gh release view "$RELEASE_TAG" \
-            --json tagName,url,isDraft,isPrerelease > "$RUNNER_TEMP/extension-release.json"
-          node scripts/publish-extension-update.mjs \
-            --release-file "$RUNNER_TEMP/extension-release.json"
 
   safari:
     name: Build and upload Safari macOS app
@@ -143,6 +122,8 @@ jobs:
           cache: npm
       - name: Check Xcode
         run: xcodebuild -version
+      - name: Test Safari project normalization
+        run: node --test scripts/normalize-safari-project.test.mjs
       - name: Install dependencies
         run: npm ci
       - name: Prepare configuration

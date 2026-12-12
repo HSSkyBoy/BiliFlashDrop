@@ -1,4 +1,4 @@
-import * as CompileConfig from "../config.json";
+import CompileConfig from "../config.json";
 import {
     Category,
     CategorySelection,
@@ -15,7 +15,7 @@ import {
     WhitelistedChannel,
     UploaderSkipRule,
 } from "./types";
-import { Keybind, ProtoConfig, keybindEquals } from "./config/config";
+import { Keybind, ProtoConfig, SyncStorageError, keybindEquals } from "./config/config";
 import { migrateServerPreferences, normalizeServerPreferences, ServerPreferences, OfficialServers } from "./config/officialServers";
 import type { ServerNodeMetadata } from "./config/serverImport";
 import { migrateSkipRulesRollout, SkipRulesRollout, SkipRulesNotice } from "./config/skipRulesRollout";
@@ -34,7 +34,7 @@ import {
 import type { SponsorRegexRemoteConfig } from "./config/sponsorRegexOTA";
 import type { LanguageSetting } from "./utils/i18n";
 import { ExtensionUpdateState, UpdateChannel, UpdateFrequency, normalizeUpdateFrequency } from "./config/extensionUpdate";
-import * as shippedSponsorRegexConfig from "../ota/sponsorRegex.json";
+import shippedSponsorRegexConfig from "../ota/sponsorRegex.json";
 
 export interface Permission {
     canSubmit: boolean;
@@ -126,6 +126,7 @@ interface SBConfig {
     showPreviewYoutubeButton: boolean;
     showPortVideoButton: boolean;
     cleanPopup: boolean;
+    hideSegmentCreationInPopup: boolean;
     enableCache: boolean;
     lifecycleDebug: boolean;
     language: LanguageSetting;
@@ -215,6 +216,8 @@ interface SBStorage {
     uploaderSkipRules: UploaderSkipRule[];
     extensionUpdate: ExtensionUpdateState;
     contributionCalendarNewDismissed: boolean;
+    /** Year whose review banner the user has dismissed or opened. */
+    wrappedDismissedYear: number;
     officialServers: OfficialServers | null;
     serverMetadata: Record<string, ServerNodeMetadata>;
     /* VideoID prefixes to UUID prefixes */
@@ -242,6 +245,9 @@ interface SBStorage {
 
     // 检查开始前置为 true，成功后清除；后台中断也按失败间隔重试。
     lastSponsorRegexConfigCheckFailed: boolean;
+
+    // 最近一次 chrome.storage.sync 写入失败（如超出配额）；成功写入后清除。
+    syncStorageError?: SyncStorageError;
 }
 
 class ConfigClass extends ProtoConfig<SBConfig, SBStorage> {
@@ -274,7 +280,7 @@ class ConfigClass extends ProtoConfig<SBConfig, SBStorage> {
         };
         // Resolve the engine default before persisting it as part of the reset.
         migrateSkipRulesRollout(defaults, new Set());
-        chrome.storage.sync.set(this.syncStorageValues(defaults));
+        this.writeSyncValues(this.syncStorageValues(defaults));
 
         chrome.storage.local.set({
             ...this.localDefaults,
@@ -507,6 +513,7 @@ const syncDefaults = {
     showPreviewYoutubeButton: true,
     showPortVideoButton: true,
     cleanPopup: false,
+    hideSegmentCreationInPopup: false,
     enableCache: true,
     lifecycleDebug: false,
     language: "auto" as LanguageSetting,
@@ -738,6 +745,7 @@ const localDefaults = {
     uploaderSkipRules: [] as UploaderSkipRule[],
     extensionUpdate: { lastCheck: 0, status: "never", release: null } as ExtensionUpdateState,
     contributionCalendarNewDismissed: false,
+    wrappedDismissedYear: 0,
     officialServers: null,
     serverMetadata: {} as Record<string, ServerNodeMetadata>,
     downvotedSegments: {},
@@ -751,5 +759,11 @@ const localDefaults = {
     lastSponsorRegexConfigCheckFailed: false,
 };
 
-const Config = new ConfigClass(syncDefaults, localDefaults, migrateOldSyncFormats);
+/**
+ * Sync keys that can grow without bound. Oversized values are split into
+ * chunks below chrome.storage.sync's 8 KB per-item quota (#17).
+ */
+export const SHARDED_SYNC_KEYS = ["dynamicAndCommentSponsorRegexUserRules", "whitelistedChannels", "serverPreferences"] as const;
+
+const Config = new ConfigClass(syncDefaults, localDefaults, migrateOldSyncFormats, false, SHARDED_SYNC_KEYS);
 export default Config;

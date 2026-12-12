@@ -1,9 +1,3 @@
-> [!IMPORTANT]
-> **仓库已合并迁移 / Repository Merged**
->
-> 本项目已正式合并至 **[BilibiliSponsorBlock/plugin](https://github.com/BilibiliSponsorBlock/plugin)**。
-> 后续的版本发布、代码更新与问题反馈（Issues / PRs）请前往新仓库：https://github.com/BilibiliSponsorBlock/plugin
-
 <div align="center">
   <a href="https://github.com/BilibiliSponsorBlock/plugin">
     <img src="public/icons/LogoSponsorBlocker.svg" width="180" height="180" alt="BiliFlashDrop Logo" />
@@ -20,11 +14,14 @@
     <a href="https://chromewebstore.google.com/detail/bpheenkkpfbnibpaigfbpgpdgegicnlk">
       <img src="https://img.shields.io/chrome-web-store/v/bpheenkkpfbnibpaigfbpgpdgegicnlk?style=flat-square&label=Chrome%20Web%20Store" alt="Chrome Web Store" />
     </a>
-    <a href="https://github.com/HSSkyBoy/BiliFlashDrop/actions/workflows/ci.yml">
-      <img src="https://img.shields.io/github/actions/workflow/status/HSSkyBoy/BiliFlashDrop/ci.yml?style=flat-square&label=CI" alt="CI Status" />
+    <a href="https://microsoftedge.microsoft.com/addons/detail/cijfppphclkccmodoeibogbfdmheojae">
+      <img src="https://img.shields.io/badge/dynamic/json?url=https://microsoftedge.microsoft.com/addons/getproductdetailsbycrxid/cijfppphclkccmodoeibogbfdmheojae&query=$.version&prefix=v&style=flat-square&label=Edge%20Add-ons&color=green" alt="Microsoft Edge Add-ons" />
+    </a>
+    <a href="https://github.com/BilibiliSponsorBlock/plugin/actions/workflows/ci.yml">
+      <img src="https://img.shields.io/github/actions/workflow/status/BilibiliSponsorBlock/plugin/ci.yml?style=flat-square&label=CI" alt="CI Status" />
     </a>
     <a href="LICENSE">
-      <img src="https://img.shields.io/github/license/HSSkyBoy/BiliFlashDrop?style=flat-square" alt="LICENSE" />
+      <img src="https://img.shields.io/github/license/BilibiliSponsorBlock/plugin?style=flat-square" alt="LICENSE" />
     </a>
     <a href="https://t.me/ReBiliSponsorBlock">
       <img src="https://img.shields.io/badge/Telegram-@ReBiliSponsorBlock-2CA5E0?style=flat-square&logo=telegram&logoColor=white" alt="Telegram Channel" />
@@ -57,21 +54,22 @@
 - **搬运视频联动 SponsorBlock**：支持绑定原视频信息，自动从原版 SponsorBlock 数据库拉取对应片段。
 - **灵活的跳过规则引擎**：内置可定制的跳过策略，按需控制不同类别片段的自动跳过、手动提示或仅高亮行为。
 - **快捷键与贡献统计**：支持自定义操作快捷键，并提供个人贡献统计面板，记录你为空降指挥部节省的时间。
+- **WebDAV 云端备份**：支持将同步设置、本地 UP 主片头规则与自定义提示音备份至坚果云、Nextcloud、Alist、NAS 等 WebDAV 服务并预览恢复，默认不上传匿名 User ID。
 - **中文体验深度优化**：专注简体中文与繁体中文界面及本地使用习惯。
 
 ## 安装
-> **注意**：Microsoft Edge 扩展商店中的同类扩展目前**并非**本仓库维护的版本
-> 
+
 | 浏览器 | 支持版本 | 安装方式 |
 | --- | --- | --- |
-| **Chrome / Edge / Chromium 系** | 102+ | 前往 [Chrome Web Store](https://chromewebstore.google.com/detail/bpheenkkpfbnibpaigfbpgpdgegicnlk) |
-| **Firefox** | 桌面端 140+ / Android 142+ | AMO 商店审核中；过渡期间请从 [GitHub Release](https://github.com/HSSkyBoy/BiliFlashDrop/releases/latest) 下载 `FirefoxExtension.zip`，在 `about:debugging` 中临时加载 |
-| **Safari（实验性）** | macOS | 从 [GitHub Release](https://github.com/HSSkyBoy/BiliFlashDrop/releases/latest) 下载 `Safari-macOS-universal.dmg` |
+| **Chrome / Chromium 系** | 102+ | 前往 [Chrome Web Store](https://chromewebstore.google.com/detail/bpheenkkpfbnibpaigfbpgpdgegicnlk) |
+| **Microsoft Edge** | 102+ | 前往 [Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/cijfppphclkccmodoeibogbfdmheojae) |
+| **Firefox** | 桌面端 140+ / Android 142+ | 前往 [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/biliflashdrop/)，或从 [GitHub Release](https://github.com/BilibiliSponsorBlock/plugin/releases/latest) 下载经 Mozilla 签名的 `FirefoxExtension.xpi` 直接安装 |
+| **Safari（实验性）** | macOS | 从 [GitHub Release](https://github.com/BilibiliSponsorBlock/plugin/releases/latest) 下载 `Safari-macOS-universal.dmg` |
 
 <details>
 <summary><strong>Chrome / Edge 手动安装（.crx）步骤</strong></summary>
 
-1. 从 [GitHub Release](https://github.com/HSSkyBoy/BiliFlashDrop/releases/latest) 下载 `ChromeExtension.crx`。
+1. 从 [GitHub Release](https://github.com/BilibiliSponsorBlock/plugin/releases/latest) 下载 `ChromeExtension.crx`。
 2. 打开浏览器扩展管理页面（`chrome://extensions/` 或 `edge://extensions/`）。
 3. 开启右上角的 **开发者模式**。
 4. 将下载好的 `.crx` 文件直接拖入扩展管理页面完成安装。
@@ -101,7 +99,7 @@ Safari 版本目前为 ad-hoc 签名、未公证，需按以下步骤启用：
 
 ## 问题反馈
 
-遇到问题或有功能建议，欢迎在 [GitHub Issues](https://github.com/HSSkyBoy/BiliFlashDrop/issues) 提交，或关注 Telegram 维护频道 [@ReBiliSponsorBlock](https://t.me/ReBiliSponsorBlock)。
+遇到问题或有功能建议，欢迎在 [GitHub Issues](https://github.com/BilibiliSponsorBlock/plugin/issues) 提交，或关注 Telegram 维护频道 [@ReBiliSponsorBlock](https://t.me/ReBiliSponsorBlock)。
 
 提交 Issue 前请先确认插件已更新至最新版本，并在描述中附带以下信息以便排查：
 

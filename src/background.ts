@@ -2,7 +2,7 @@ import { isCommunityStats } from "./contributions/communityModel";
 import { contributionValidator } from "./contributions/model";
 import "content-scripts-register-polyfill";
 import Config from "./config";
-import { isStoreBuild } from "./config/buildFlags";
+import { extensionUpdateCheckEnabled } from "./config/updateSource";
 import { reportCidReplacement } from "./requests/background/cidReplacement";
 import { checkExtensionUpdate, setupExtensionUpdates } from "./requests/background/extensionUpdate";
 import { checkSponsorRegexConfigUpdate } from "./requests/background/sponsorRegexConfigUpdate";
@@ -12,6 +12,7 @@ import { getSegmentsBackground } from "./requests/background/segmentRequest";
 import { getVideoLabelBackground } from "./requests/background/videoLabelRequest";
 import { submitVote } from "./requests/background/voteRequest";
 import { CacheStats, NewVideoID, Registration } from "./types";
+import { setupWebDavAutoBackup } from "./backup/webdavAutoBackup";
 import { chromeP } from "./utils/browserApi";
 import { getHash } from "./utils/hash";
 import { initI18n, isExplicitLocale, loadLocaleCatalog } from "./utils/i18n";
@@ -24,10 +25,15 @@ const popupPort: Record<string, chrome.runtime.Port> = {};
 const contentScriptRegistrations = {};
 
 setupBackgroundRequestProxy();
-if (!isStoreBuild()) {
+if (extensionUpdateCheckEnabled()) {
     setupExtensionUpdates();
 }
 setupTabUpdates(Config);
+setupWebDavAutoBackup({
+    ready: Config.ready,
+    sync: () => Config.cachedSyncConfig as unknown as Record<string, unknown>,
+    local: () => Config.cachedLocalStorage as unknown as Record<string, unknown>,
+});
 
 // 后台唤醒不保证持续运行，检查间隔由持久化的时间戳控制。
 void initI18n().catch((error) => console.warn("[BSB] i18n init failed", error));
@@ -228,7 +234,7 @@ function setupBackgroundRequestProxy() {
             return true;
         }
         if (request.message === "checkExtensionUpdate") {
-            if (isStoreBuild()) {
+            if (!extensionUpdateCheckEnabled()) {
                 callback({ status: "unpublished" });
                 return false;
             }

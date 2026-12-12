@@ -1,15 +1,21 @@
 /** @jest-environment node */
 import Config from "../src/config";
 import {
+    AMO_ADDON_ID,
+    AMO_LISTING_URL,
+    AMO_UPDATE_ENDPOINT,
     EXTENSION_UPDATE_ENDPOINTS,
     availableExtensionRelease,
     compareVersions,
     parseExtensionRelease,
+    parseAmoAddon,
     parseGitHubLatestRelease,
     readUpdateState,
+    updateEndpoints,
     updateInterval,
     updateStatusMessage,
 } from "../src/config/extensionUpdate";
+import { currentUpdateSource, extensionUpdateCheckEnabled } from "../src/config/updateSource";
 import { checkExtensionUpdate, EXTENSION_UPDATE_ALARM, scheduleExtensionUpdate, setupExtensionUpdates } from "../src/requests/background/extensionUpdate";
 
 jest.mock("../src/config", () => ({ __esModule: true, default: {
@@ -21,12 +27,12 @@ import { chromeP } from "../src/utils/browserApi";
 const release = {
     channel: "stable",
     version: "0.19.0",
-    releaseUrl: "https://github.com/HSSkyBoy/BiliFlashDrop/releases/tag/0.19.0",
+    releaseUrl: "https://github.com/BilibiliSponsorBlock/plugin/releases/tag/0.19.0",
     publishedAt: "2026-12-05T00:00:00Z",
 };
 const githubReleasePayload = {
     tag_name: "v0.19.5",
-    html_url: "https://github.com/HSSkyBoy/BiliFlashDrop/releases/tag/v0.19.5",
+    html_url: "https://github.com/BilibiliSponsorBlock/plugin/releases/tag/v0.19.5",
     published_at: "2026-12-07T15:37:00Z",
     draft: false,
     prerelease: false,
@@ -83,7 +89,7 @@ it.each(["daily", "weekly", "monthly"] as const)("throttles %s by its persisted 
     });
 });
 
-it("accepts only the contracted version, channel, date and BiliFlashDrop release URLs", () => {
+it("accepts only the contracted version, channel, date and repository release URLs", () => {
     expect(parseExtensionRelease(release)).toEqual(release);
     expect(parseExtensionRelease({ ...release, releaseUrl: release.releaseUrl.replace("tag/", "tag/v"), secret: "discard" }))
         .toEqual({ ...release, releaseUrl: release.releaseUrl.replace("tag/", "tag/v") });
@@ -91,8 +97,8 @@ it("accepts only the contracted version, channel, date and BiliFlashDrop release
         { channel: "beta" }, { version: "01.19.0" }, { version: "65536" }, { publishedAt: "tomorrow" },
         { releaseUrl: release.releaseUrl + "?download=1" }, { releaseUrl: release.releaseUrl + "#assets" },
         { releaseUrl: release.releaseUrl + "\n" }, { releaseUrl: " " + release.releaseUrl },
-        { version: "1.2\n", releaseUrl: "https://github.com/HSSkyBoy/BiliFlashDrop/releases/tag/1.2\n" },
-        { releaseUrl: "https://github.com/BilibiliSponsorBlock/plugin/releases/tag/0.19.0" },
+        { version: "1.2\n", releaseUrl: "https://github.com/BilibiliSponsorBlock/plugin/releases/tag/1.2\n" },
+        { releaseUrl: "https://github.com/HSSkyBoy/BiliFlashDrop/releases/tag/0.19.0" },
         { releaseUrl: release.releaseUrl.replace("https://", "http://") },
         { releaseUrl: release.releaseUrl.replace("github.com", "github.com.evil.test") },
         { releaseUrl: release.releaseUrl.replace("github.com", "user@github.com") },
@@ -111,7 +117,7 @@ it("parses GitHub Releases API payloads and rejects drafts or prereleases", () =
     expect(parseGitHubLatestRelease({ ...githubReleasePayload, prerelease: true })).toBeNull();
     expect(parseGitHubLatestRelease({
         ...githubReleasePayload,
-        html_url: "https://github.com/BilibiliSponsorBlock/plugin/releases/tag/v0.19.5",
+        html_url: "https://github.com/HSSkyBoy/BiliFlashDrop/releases/tag/v0.19.5",
     })).toBeNull();
 });
 
@@ -157,7 +163,7 @@ it("falls back to GitHub Releases API when nkbe.top fails and avoids calling Git
 it("retains the newest validated release when a lagging cache returns an older version", async () => {
     await checkExtensionUpdate();
     fetchMock.mockResolvedValue(jsonResponse(200, {
-        ...release, version: "0.9.0", releaseUrl: "https://github.com/HSSkyBoy/BiliFlashDrop/releases/tag/0.9.0",
+        ...release, version: "0.9.0", releaseUrl: "https://github.com/BilibiliSponsorBlock/plugin/releases/tag/0.9.0",
     }));
     const result = await checkExtensionUpdate(true);
     expect(result.status).toBe("success");
@@ -236,4 +242,65 @@ it("uses a safe default frequency and recovers from future timestamps", async ()
     });
     await checkExtensionUpdate();
     expect(fetchMock).toHaveBeenCalledTimes(1);
+});
+
+describe("Firefox follows the AMO listing", () => {
+    const amoPayload = (version: string, overrides: Record<string, unknown> = {}) => ({
+        guid: AMO_ADDON_ID, status: "public",
+        current_version: { version, file: { status: "public", created: "2026-12-11T02:46:53Z" } },
+        ...overrides,
+    });
+    const buildScope = globalThis as unknown as { __BROWSER_TARGET__?: string; __STORE_BUILD__?: boolean; browser?: unknown };
+    beforeEach(() => { buildScope.__BROWSER_TARGET__ = "firefox"; });
+    afterEach(() => {
+        delete buildScope.__BROWSER_TARGET__;
+        delete buildScope.__STORE_BUILD__;
+        delete buildScope.browser;
+    });
+
+    it("parses only the public listed AMO version of this add-on", () => {
+        expect(parseAmoAddon(amoPayload("0.25.0"))).toEqual({
+            channel: "stable", version: "0.25.0", releaseUrl: AMO_LISTING_URL, publishedAt: "2026-12-11T02:46:53Z",
+        });
+        expect(parseAmoAddon(amoPayload("0.25.0", { guid: "other@example.com" }))).toBeNull();
+        expect(parseAmoAddon(amoPayload("0.25.0", { status: "disabled" }))).toBeNull();
+        expect(parseAmoAddon(amoPayload("0.25.0", { current_version: { version: "0.25.0", file: { status: "disabled" } } }))).toBeNull();
+        expect(parseAmoAddon(amoPayload("v0.25"))).toBeNull();
+        expect(parseAmoAddon(null)).toBeNull();
+    });
+
+    it("checks AMO instead of GitHub, so an unapproved GitHub release is not offered", async () => {
+        expect(currentUpdateSource()).toBe("amo");
+        // A GitHub release remembered before the switch must neither show nor block a lower AMO version.
+        Config.local.extensionUpdate = {
+            lastCheck: 0, status: "success",
+            release: { ...release, channel: "stable", version: "0.25.1", releaseUrl: "https://github.com/BilibiliSponsorBlock/plugin/releases/tag/v0.25.1" },
+        };
+        expect(availableExtensionRelease(Config.local.extensionUpdate, "0.25.0", "amo")).toBeNull();
+        fetchMock.mockResolvedValue(jsonResponse(200, amoPayload("0.25.0")));
+
+        const result = await checkExtensionUpdate(true);
+        expect(fetchMock.mock.calls.map(call => call[0])).toEqual([AMO_UPDATE_ENDPOINT]);
+        expect(result.status).toBe("success");
+        expect(result.release?.version).toBe("0.25.0");
+        expect(result.release?.releaseUrl).toBe(AMO_LISTING_URL);
+        expect(availableExtensionRelease(result, "0.25.0", "amo")).toBeNull();
+        expect(updateStatusMessage(result, "0.25.0", "amo")).toBe("extensionUpdateCurrent");
+
+        fetchMock.mockResolvedValue(jsonResponse(200, amoPayload("0.25.1")));
+        const approved = await checkExtensionUpdate(true);
+        expect(availableExtensionRelease(approved, "0.25.0", "amo")?.releaseUrl).toBe(AMO_LISTING_URL);
+    });
+
+    it("keeps update checks on for Firefox store builds and off for Chromium store builds", () => {
+        buildScope.__STORE_BUILD__ = true;
+        expect(extensionUpdateCheckEnabled()).toBe(true);
+        // Chromium also defines a `browser` global; only the build target decides the source.
+        buildScope.__BROWSER_TARGET__ = "chrome";
+        buildScope.browser = {};
+        expect(currentUpdateSource()).toBe("github");
+        expect(extensionUpdateCheckEnabled()).toBe(false);
+        expect(updateEndpoints("github")).toEqual(EXTENSION_UPDATE_ENDPOINTS);
+        expect(updateEndpoints("amo")).toEqual([AMO_UPDATE_ENDPOINT]);
+    });
 });

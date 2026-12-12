@@ -110,6 +110,9 @@
     "extensionUpdateCheck": {
         "message": "立即檢查"
     },
+    "extensionUpdateOpenStore": {
+        "message": "前往 Firefox 附加元件商店"
+    },
     "extensionUpdateDownload": {
         "message": "開啟發布頁 / 下載"
     },
@@ -1685,6 +1688,12 @@
     },
     "cleanPopup": {
         "message": "簡化彈出視窗內容"
+    },
+    "hideSegmentCreationInPopup": {
+        "message": "在彈出視窗中隱藏片段提交"
+    },
+    "hideSegmentCreationInPopupDescription": {
+        "message": "僅隱藏工具列彈窗裡的「記錄片段／提交」區塊，快捷鍵和播放器按鈕仍可使用。"
     },
     "syncDisabledWarning": {
         "message": "警告：您的瀏覽器已停用擴充功能儲存功能。如果您嘗試儲存設定，這些設定將無法被儲存。"
@@ -3529,5 +3538,275 @@
     },
     "purifyDisableAll": {
         "message": "全部關閉"
+    },
+    "webdavBackupTitle": {
+        "message": "WebDAV 雲端備份"
+    },
+    "syncStorageWriteFailed": {
+        "message": "部分設定未能同步到瀏覽器帳號（$TIME$：$ERROR$）。這些設定在本機仍然有效，但正則規則、白名單等較長的清單可能超出瀏覽器的同步配額。建議使用下方的 WebDAV 雲端備份保存完整設定。",
+        "placeholders": {
+            "time": {
+                "content": "$1"
+            },
+            "error": {
+                "content": "$2"
+            }
+        }
+    },
+    "webdavBackupDescription": {
+        "message": "將擴充同步設定與本機規則（如 UP 主片頭跳過規則、自訂提示音等）備份到任意 WebDAV 服務（堅果雲、Nextcloud、Alist、NAS 等）。憑證僅保存在本機，不會匯出或同步。"
+    },
+    "webdavAutoBackup": {
+        "message": "自動備份"
+    },
+    "webdavAutoBackupOff": {
+        "message": "關閉"
+    },
+    "webdavAutoBackupOnChange": {
+        "message": "設定變更後"
+    },
+    "webdavAutoBackupDaily": {
+        "message": "每日一次"
+    },
+    "webdavAutoBackupDescription": {
+        "message": "使用已儲存的連線在背景上傳備份。「設定變更後」會在最後一次修改 5 分鐘後進行；僅跳過統計變化不會觸發。預設關閉。"
+    },
+    "webdavAutoBackupFailed": {
+        "message": "上次自動備份失敗（$TIME$）：$ERROR$",
+        "placeholders": {
+            "time": {
+                "content": "$1"
+            },
+            "error": {
+                "content": "$2"
+            }
+        }
+    },
+    "webdavRestoreVersion": {
+        "message": "備份版本"
+    },
+    "webdavVersionLatest": {
+        "message": "最新備份"
+    },
+    "webdavServerUrl": {
+        "message": "伺服器網址"
+    },
+    "webdavDirectory": {
+        "message": "備份資料夾"
+    },
+    "webdavUsername": {
+        "message": "使用者名稱"
+    },
+    "webdavPassword": {
+        "message": "密碼 / 應用程式密碼"
+    },
+    "webdavInsecureWarning": {
+        "message": "警告：目前使用非本機 HTTP 位址，憑證與設定將以明文傳輸，建議盡量使用 HTTPS。"
+    },
+    "webdavIncludeUserID": {
+        "message": "在備份中包含私人使用者 ID（User ID）"
+    },
+    "webdavIncludeUserIDDescription": {
+        "message": "為保護隱私預設不包含。如希望在另一台裝置上延續同一個提交/投票身分，可勾選此項。"
+    },
+    "webdavSaveAndTest": {
+        "message": "儲存並測試連線"
+    },
+    "webdavBackupNow": {
+        "message": "立即備份"
+    },
+    "webdavRestore": {
+        "message": "讀取/還原備份"
+    },
+    "webdavClear": {
+        "message": "清除設定"
+    },
+    "webdavRestoreIncludesUserID": {
+        "message": "此備份包含私人使用者 ID，確認還原後將覆蓋目前的 User ID。"
+    },
+    "webdavRestoreConfirm": {
+        "message": "確認覆蓋並重載"
+    },
+    "webdavRestoreCancel": {
+        "message": "取消"
+    },
+    "webdavErrorFormat": {
+        "message": "備份檔格式無效，或由較高版本的擴充功能建立。"
+    },
+    "webdavErrorInvalidUrl": {
+        "message": "WebDAV 網址無效（須以 https:// 或 http:// 開頭，且不可在 URL 中內嵌帳號密碼）。"
+    },
+    "webdavErrorAuth": {
+        "message": "WebDAV 驗證失敗（401/403），請檢查使用者名稱與應用程式密碼。"
+    },
+    "webdavErrorNotFound": {
+        "message": "在目前備份資料夾中找不到 latest.json。"
+    },
+    "webdavErrorTimeout": {
+        "message": "WebDAV 請求逾時。"
+    },
+    "webdavErrorNetwork": {
+        "message": "無法連線至 WebDAV 伺服器，請檢查網址、網路或伺服器 CORS 設定。"
+    },
+    "webdavErrorHttp": {
+        "message": "WebDAV 伺服器回傳 HTTP 錯誤：$STATUS$。",
+        "placeholders": {
+            "status": {
+                "content": "$1"
+            }
+        }
+    },
+    "webdavErrorPermission": {
+        "message": "未授予存取該 WebDAV 伺服器網域的瀏覽器權限。"
+    },
+    "webdavStatusNotConfigured": {
+        "message": "尚未設定 WebDAV 雲端備份。"
+    },
+    "webdavStatusConfigured": {
+        "message": "已設定 WebDAV（尚未執行過雲端備份）。"
+    },
+    "webdavStatusUnsaved": {
+        "message": "連線欄位已變更，請先點擊「儲存並測試連線」。"
+    },
+    "webdavStatusLastBackup": {
+        "message": "上次 WebDAV 備份：$TIME$",
+        "placeholders": {
+            "time": {
+                "content": "$1"
+            }
+        }
+    },
+    "webdavStatusTesting": {
+        "message": "正在測試 WebDAV 連線..."
+    },
+    "webdavStatusConnected": {
+        "message": "連線成功，已儲存 WebDAV 設定。"
+    },
+    "webdavStatusBackingUp": {
+        "message": "正在上傳備份至 WebDAV..."
+    },
+    "webdavStatusBackedUp": {
+        "message": "備份已上傳（$TIME$）。",
+        "placeholders": {
+            "time": {
+                "content": "$1"
+            }
+        }
+    },
+    "webdavStatusRestoring": {
+        "message": "正在從 WebDAV 讀取最新備份..."
+    },
+    "webdavRestoreSummary": {
+        "message": "雲端備份時間：$TIME$（擴充版本 v$VERSION$），包含 $SYNC_COUNT$ 項同步設定與 $LOCAL_COUNT$ 項本機資料。確認套用將覆蓋目前設定。",
+        "placeholders": {
+            "time": {
+                "content": "$1"
+            },
+            "version": {
+                "content": "$2"
+            },
+            "sync_count": {
+                "content": "$3"
+            },
+            "local_count": {
+                "content": "$4"
+            }
+        }
+    },
+    "webdavRestored": {
+        "message": "備份已套用，正在重新整理頁面..."
+    },
+    "webdavClearConfirm": {
+        "message": "確定要清除本機儲存的 WebDAV 網址與憑證？（雲端已備份的檔案不會被刪除。）"
+    },
+    "wrappedPageTitle": {
+        "message": "$1 年度回顧 · 我將如閃電般空降"
+    },
+    "wrappedHeading": {
+        "message": "你的 $1 空降回顧"
+    },
+    "wrappedGreeting": {
+        "message": "$1，謝謝你這一年為大家標記片段。"
+    },
+    "wrappedGreetingAnonymous": {
+        "message": "謝謝你這一年為大家標記片段。"
+    },
+    "wrappedYearLabel": {
+        "message": "年份"
+    },
+    "wrappedSubmissions": {
+        "message": "提交片段"
+    },
+    "wrappedVideos": {
+        "message": "涉及影片"
+    },
+    "wrappedSkips": {
+        "message": "被跳過次數"
+    },
+    "wrappedSaved": {
+        "message": "為觀眾節省"
+    },
+    "wrappedSavedHint": {
+        "message": "統計今年提交的片段至今被跳過的時間"
+    },
+    "wrappedMonthsTitle": {
+        "message": "每月提交"
+    },
+    "wrappedMonth": {
+        "message": "$1月"
+    },
+    "wrappedBusiestDay": {
+        "message": "最忙碌的一天：$1，提交了 $2 個片段"
+    },
+    "wrappedFirstSubmission": {
+        "message": "今年第一次提交：$1"
+    },
+    "wrappedCategoriesTitle": {
+        "message": "你最常標記的類別"
+    },
+    "wrappedTopVideosTitle": {
+        "message": "被跳過最多的影片"
+    },
+    "wrappedVideoSkips": {
+        "message": "被跳過 $1 次"
+    },
+    "wrappedUntitled": {
+        "message": "（暫無標題）"
+    },
+    "wrappedFastestTitle": {
+        "message": "手速最快的一次"
+    },
+    "wrappedFastestText": {
+        "message": "影片發佈後 $1 就標記好了"
+    },
+    "wrappedEmptyTitle": {
+        "message": "這一年還沒有提交片段"
+    },
+    "wrappedEmptyText": {
+        "message": "看影片時遇到恰飯或片頭，按下標記按鈕就能幫到下一位觀眾。"
+    },
+    "wrappedNoUser": {
+        "message": "還沒有使用者 ID，提交過片段後再來看看吧。"
+    },
+    "wrappedLoadFailed": {
+        "message": "年度回顧載入失敗，伺服器可能尚未支援此功能。"
+    },
+    "wrappedRetry": {
+        "message": "重試"
+    },
+    "wrappedLoading": {
+        "message": "正在產生年度回顧…"
+    },
+    "wrappedFooter": {
+        "message": "每年 12 月 31 日至春節假期結束提供入口 · 時間以台北時間計算"
+    },
+    "wrappedBannerTitle": {
+        "message": "你的 $1 空降年度回顧來了"
+    },
+    "wrappedBannerText": {
+        "message": "看看這一年你幫大家跳過了多少"
+    },
+    "wrappedBannerDismiss": {
+        "message": "關閉年度回顧提示"
     }
 }
