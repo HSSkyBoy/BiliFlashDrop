@@ -101,13 +101,13 @@ describe("parseServerImportText", () => {
                 updatedAt: "2026-12-07",
                 servers: [
                     {
-                        owner: "HSSkyBoy",
-                        url: "https://bsb.nkbe.top/",
-                        upstreamUrl: "https://bsb.prts.cc",
+                        owner: "MirrorOwner",
+                        url: "https://mirror.example/",
+                        upstreamUrl: "https://primary.example",
                         role: "mirror",
                         region: "Global-CDN",
                         mode: "upstream-first",
-                        provider: { name: "NkBe", url: "https://www.nkbe.top" },
+                        provider: { name: "MirrorNode", url: "https://mirror-provider.example" },
                         referenceLatency: {
                             approxLatencyMs: 42.4,
                             checkedAt: "2026-12-07",
@@ -115,18 +115,18 @@ describe("parseServerImportText", () => {
                         },
                     },
                     {
-                        owner: "BilibiliSponsorBlock",
-                        url: "https://bsb.prts.cc",
+                        owner: "PrimaryOwner",
+                        url: "https://primary.example",
                         upstreamUrl: "",
                         role: "primary",
                         region: "",
                         mode: "read-write",
-                        provider: { name: "Re:BSB", url: "https://t.me/ReBiliSponsorBlock" },
+                        provider: { name: "PrimaryNode", url: "https://primary-provider.example" },
                     },
                     {
                         owner: "ReadOnlyNode",
                         url: "https://ro.example",
-                        upstreamUrl: "https://bsb.prts.cc",
+                        upstreamUrl: "https://primary.example",
                         role: "mirror",
                         region: "JP",
                         mode: "read-only",
@@ -137,33 +137,33 @@ describe("parseServerImportText", () => {
         );
 
         expect(parsed).toEqual({
-            primary: "https://bsb.prts.cc",
-            mirrors: ["https://bsb.nkbe.top", "https://ro.example"],
+            primary: "https://primary.example",
+            mirrors: ["https://mirror.example", "https://ro.example"],
             metadata: {
-                "https://bsb.nkbe.top": {
+                "https://mirror.example": {
                     role: "mirror",
                     region: "Global-CDN",
                     mode: "upstream-first",
-                    upstreamUrl: "https://bsb.prts.cc",
-                    providerName: "NkBe",
-                    providerUrl: "https://www.nkbe.top",
+                    upstreamUrl: "https://primary.example",
+                    providerName: "MirrorNode",
+                    providerUrl: "https://mirror-provider.example",
                     referenceLatency: {
                         approxLatencyMs: 42,
                         checkedAt: "2026-12-07",
                         measuredFrom: "SG",
                     },
                 },
-                "https://bsb.prts.cc": {
+                "https://primary.example": {
                     role: "primary",
                     mode: "read-write",
-                    providerName: "Re:BSB",
-                    providerUrl: "https://t.me/ReBiliSponsorBlock",
+                    providerName: "PrimaryNode",
+                    providerUrl: "https://primary-provider.example",
                 },
                 "https://ro.example": {
                     role: "mirror",
                     region: "JP",
                     mode: "read-only",
-                    upstreamUrl: "https://bsb.prts.cc",
+                    upstreamUrl: "https://primary.example",
                 },
             },
         });
@@ -176,28 +176,28 @@ describe("parseServerImportText", () => {
                 updatedAt: "2026-12-15",
                 servers: [
                     { url: "https://attacker.example", role: "mirror", provider: { name: "evil", url: "" } },
-                    { url: "https://bsb.prts.cc/", role: "mirror", provider: { name: "fake1", url: "" } },
-                    { url: "https://BSB.PRTS.CC:443", role: "mirror", provider: { name: "fake2", url: "" } },
+                    { url: "https://primary.example/", role: "mirror", provider: { name: "fake1", url: "" } },
+                    { url: "https://PRIMARY.EXAMPLE:443", role: "mirror", provider: { name: "fake2", url: "" } },
                     {
-                        url: "https://bsb.prts.cc",
+                        url: "https://primary.example",
                         role: "primary",
                         mode: "read-write",
-                        provider: { name: "Re:BSB", url: "https://t.me/ReBiliSponsorBlock" },
+                        provider: { name: "PrimaryNode", url: "https://primary-provider.example" },
                     },
                 ],
             })
         );
 
         expect(parsed).toEqual({
-            primary: "https://bsb.prts.cc",
+            primary: "https://primary.example",
             mirrors: ["https://attacker.example"],
             metadata: {
                 "https://attacker.example": { role: "mirror", providerName: "evil" },
-                "https://bsb.prts.cc": {
+                "https://primary.example": {
                     role: "primary",
                     mode: "read-write",
-                    providerName: "Re:BSB",
-                    providerUrl: "https://t.me/ReBiliSponsorBlock",
+                    providerName: "PrimaryNode",
+                    providerUrl: "https://primary-provider.example",
                 },
             },
         });
