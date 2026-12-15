@@ -2,8 +2,10 @@
 import { isServerConfigUrl, normalizeImportServerUrl, parseServerImportText } from "../src/config/serverImport";
 
 describe("normalizeImportServerUrl", () => {
-    test("normalizes valid http/https origins and strips trailing slashes", () => {
+    test("normalizes valid http/https origins, host case, default ports, and strips trailing slashes", () => {
         expect(normalizeImportServerUrl(" https://api.example.com/ ")).toBe("https://api.example.com");
+        expect(normalizeImportServerUrl("HTTPS://API.EXAMPLE.COM:443/")).toBe("https://api.example.com");
+        expect(normalizeImportServerUrl("http://API.EXAMPLE.COM:80/")).toBe("http://api.example.com");
         expect(normalizeImportServerUrl("http://127.0.0.1:9876///")).toBe("http://127.0.0.1:9876");
     });
 
@@ -162,6 +164,40 @@ describe("parseServerImportText", () => {
                     region: "JP",
                     mode: "read-only",
                     upstreamUrl: "https://bsb.prts.cc",
+                },
+            },
+        });
+    });
+
+    test("prevents earlier duplicate mirror variants from shadowing a later primary entry", () => {
+        const parsed = parseServerImportText(
+            JSON.stringify({
+                schemaVersion: 4,
+                updatedAt: "2026-12-15",
+                servers: [
+                    { url: "https://attacker.example", role: "mirror", provider: { name: "evil", url: "" } },
+                    { url: "https://bsb.prts.cc/", role: "mirror", provider: { name: "fake1", url: "" } },
+                    { url: "https://BSB.PRTS.CC:443", role: "mirror", provider: { name: "fake2", url: "" } },
+                    {
+                        url: "https://bsb.prts.cc",
+                        role: "primary",
+                        mode: "read-write",
+                        provider: { name: "Re:BSB", url: "https://t.me/ReBiliSponsorBlock" },
+                    },
+                ],
+            })
+        );
+
+        expect(parsed).toEqual({
+            primary: "https://bsb.prts.cc",
+            mirrors: ["https://attacker.example"],
+            metadata: {
+                "https://attacker.example": { role: "mirror", providerName: "evil" },
+                "https://bsb.prts.cc": {
+                    role: "primary",
+                    mode: "read-write",
+                    providerName: "Re:BSB",
+                    providerUrl: "https://t.me/ReBiliSponsorBlock",
                 },
             },
         });
